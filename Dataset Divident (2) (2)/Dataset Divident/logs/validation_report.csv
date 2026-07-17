@@ -1,0 +1,72 @@
+level,entity,identifier,issue
+WARNING,dividend_events,08b7da36eabf650cedcd959a1d866279,Future ex_dividend_date: 2026-08-07
+WARNING,dividend_events,d1dc37f7f1eac4f37617752013f005c1,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,6d4bfd16b59a2aba6d9c164520f6709a,Future ex_dividend_date: 2026-07-22
+WARNING,dividend_events,58dd5b3a71c3d7914d7d9d3981c57233,Future ex_dividend_date: 2026-08-05
+WARNING,dividend_events,c5b4760c6343ba92ee62481b6586e25b,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,56b8d188b215117815967961205286b9,Future ex_dividend_date: 2026-08-04
+WARNING,dividend_events,5ca3e899ecfa7c03e2ab201a2c0673d9,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,1ce413ae177354c72002cd4794747ce5,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,cc293da4a5c13bb7b8e8c6d09047e46a,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,fa69d6750f06307d5e9f3a43f673f5ec,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,0a52da89426802eebfc97c33d0b102f8,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,e1aa3ba1675332d135aec9e50a717f19,Future ex_dividend_date: 2026-07-20
+WARNING,dividend_events,b943604484bd2d7c48014cf4efb822ee,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,1d13689ec74829d28257b090ae88a1dd,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,51c4b8aefd7bf08f0490cf0a38eed1c1,Future ex_dividend_date: 2026-07-28
+WARNING,dividend_events,08547668dbdc2ffa71bd1803fccc2cad,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,5812dd660d71a65d9e5bfe0dc298660f,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,0709cd17d98e266b5faca884438b8a67,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,bbc265125cbf1b4f552eb59e1b20a074,Future ex_dividend_date: 2026-08-31
+WARNING,dividend_events,cc8bd33df4daa0bcb3639d143c4b73a2,Future ex_dividend_date: 2026-07-29
+WARNING,dividend_events,5bd7cbbeb72cb443b9c986c8c6be9f06,Future ex_dividend_date: 2026-07-28
+WARNING,dividend_events,72183ade95f6de56ab34999f07d98fa0,Future ex_dividend_date: 2026-08-14
+WARNING,dividend_events,c59809310b0d04a8cbcd518f8a91e441,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,1445089318d70d0914d77a32e7327d1f,Future ex_dividend_date: 2026-08-21
+WARNING,dividend_events,3775f4b64bd71c0c415c2036c92a7e11,Future ex_dividend_date: 2026-07-20
+WARNING,dividend_events,8f8e8bb8aca320f44501081f7e6c695a,Future ex_dividend_date: 2026-07-22
+WARNING,dividend_events,627eefff9f5e280ac4cd14bca93dfa7c,Future ex_dividend_date: 2026-08-12
+WARNING,dividend_events,d7605be1eca49d0c8d33b6cc46d25cd8,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,f4886d1fecdd20103f224e16558030a9,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,1a6fd50d8552410f655485324e4df7ff,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,7510ddc71502d3dd84a99cf0829654aa,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,a1f2c49d97d41bfcd30a0fda1e24f157,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,073e1b4387a54b301168d967a71d033d,Future ex_dividend_date: 2026-08-11
+WARNING,dividend_events,dac78831eef5077ed211f8fa576f5ca6,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,1c0a3c8e5c7f78a0fccdfd0d0d2280a6,Future ex_dividend_date: 2026-08-14
+WARNING,dividend_events,09a6a9c29cd91c10829f1866c3c24da2,Future ex_dividend_date: 2026-07-20
+WARNING,dividend_events,2065bca75642d9049ce4e74bfac12845,Future ex_dividend_date: 2026-07-20
+WARNING,dividend_events,78a87c8fac7025b59aca4be5b0fbbfd5,Future ex_dividend_date: 2026-07-20
+WARNING,dividend_events,6944f54d5f2dfd785c6f0b1bdd938766,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,a53e35f0c9391f8a935284dabcf37b94,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,a21a7fb9b1464e01869bfc19becbd92a,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,b6d4abe772b5d91b4d9bdeca56b1b590,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,c735932c2a44ff2844453207124e04a4,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,c464c7199d78ebeec1d10bd4a77a60b5,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,85661bb0e9656d3a5ed9ebee00d848d5,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,f54235a0968ba6061a01600f86945e8e,Future ex_dividend_date: 2026-07-21
+WARNING,dividend_events,cd6f34c8ab96c6cc9accc97e6717bda4,Future ex_dividend_date: 2026-07-22
+WARNING,dividend_events,0682e1f0dade7753d69419381014c184,Future ex_dividend_date: 2026-08-11
+WARNING,dividend_events,55d5bae46fc1100dc801b8c019deb916,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,5280435690789e62d0d4e0dfc45c6a9a,Future ex_dividend_date: 2026-07-24
+WARNING,dividend_events,5604bcfa222cc98f9efed7b1f4ecbc50,Future ex_dividend_date: 2026-07-22
+WARNING,dividend_events,17925003546f6ca9d819657d35d56dfc,Future ex_dividend_date: 2026-08-17
+WARNING,dividend_events,5dce747307705fa34c77cdabc1c59c62,Future ex_dividend_date: 2026-07-23
+WARNING,dividend_events,33a3d982dac3542a0052afb4ed32ae60,Future ex_dividend_date: 2026-08-28
+WARNING,dividend_events,6001aaea40c9a50dad960c9cd017d918,Future ex_dividend_date: 2026-07-27
+WARNING,dividend_events,ebb92d7ebb772b9b765549f6b8a04fd2,Future ex_dividend_date: 2026-08-07
+WARNING,dividend_events,36fa4a4d5a4e621d4dc1bc6ac68e8705,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,7257c9bc96a8469d7e8a926f16842448,Future ex_dividend_date: 2026-08-07
+WARNING,dividend_events,6e51b799aec74c48ec55fd2383fb0269,Future ex_dividend_date: 2026-07-31
+WARNING,dividend_events,bdc5468dd7feef3ebadf6a6a83eb5e5e,Future ex_dividend_date: 2026-07-27
+WARNING,dividend_events,d91971dab353c5dadac6d8066ab11ea7,Future ex_dividend_date: 2026-08-21
+WARNING,daily_prices,ARIHANT,Gap of 1523 calendar days between 2022-02-10 and 2026-04-13
+WARNING,daily_prices,FORCEMOT,Gap of 63 calendar days between 2023-12-06 and 2024-02-07
+WARNING,daily_prices,GOODYEAR,Gap of 861 calendar days between 2023-12-06 and 2026-04-15
+WARNING,daily_prices,GRAUWEIL,Gap of 859 calendar days between 2023-12-06 and 2026-04-13
+WARNING,daily_prices,GUJRAFFIA,Gap of 12 calendar days between 2019-04-25 and 2019-05-07
+WARNING,daily_prices,GUJRAFFIA,Gap of 16 calendar days between 2019-08-05 and 2019-08-21
+WARNING,daily_prices,GUJRAFFIA,Gap of 13 calendar days between 2019-09-27 and 2019-10-10
+WARNING,daily_prices,GUJRAFFIA,Gap of 14 calendar days between 2019-12-27 and 2020-01-10
+WARNING,daily_prices,KOVAI,Gap of 859 calendar days between 2023-12-06 and 2026-04-13
+WARNING,daily_prices,SICAGEN,Gap of 1722 calendar days between 2021-07-28 and 2026-04-15

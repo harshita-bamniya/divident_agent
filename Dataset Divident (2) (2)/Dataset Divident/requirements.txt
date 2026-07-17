@@ -1,0 +1,8 @@
+pandas>=2.0
+yfinance>=0.2
+requests>=2.31
+sqlalchemy>=2.0
+openpyxl>=3.1
+tqdm>=4.65
+nsepython>=2.9
+nsetools>=2.0
