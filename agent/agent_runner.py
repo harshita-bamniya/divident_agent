@@ -35,6 +35,11 @@ from agent.tools.risk_tools import (
     get_risk_metrics,
     get_drawdown_analysis,
 )
+from agent.tools.live_tools import (
+    get_upcoming_dividends,
+    get_short_analysis,
+    get_best_short_stocks,
+)
 
 console = Console()
 
@@ -188,6 +193,49 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "get_upcoming_dividends",
+            "description": "Fetch upcoming NSE dividend events from NSE live API, ranked by historical probability of profit. Use when asked about upcoming dividends, which stocks to buy now, or current dividend opportunities.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "days_ahead": {"type": "integer", "description": "Days ahead to look, default 30"},
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_short_analysis",
+            "description": "Get post ex-date fall analysis — how much stocks fall after ex-dividend date, short selling win rates, and leverage-adjusted returns.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "yield_bucket": {"type": "string", "description": "Filter by 'low', 'mid', or 'high' yield. Omit for all."},
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_best_short_stocks",
+            "description": "Find stocks that fall most consistently after ex-dividend date — best candidates for short selling post ex-date.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "min_events": {"type": "integer", "description": "Minimum past events for reliability, default 5"},
+                    "top_n":      {"type": "integer", "description": "Number of stocks to return, default 15"},
+                },
+                "required": [],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "get_drawdown_analysis",
             "description": "Find the worst historical loss scenarios across all dividend events.",
             "parameters": {
@@ -213,6 +261,9 @@ TOOL_MAP = {
     "get_sector_analysis":        get_sector_analysis,
     "rank_stocks":                rank_stocks,
     "get_top_stocks":             get_top_stocks,
+    "get_upcoming_dividends":     get_upcoming_dividends,
+    "get_short_analysis":         get_short_analysis,
+    "get_best_short_stocks":      get_best_short_stocks,
     "get_risk_metrics":           get_risk_metrics,
     "get_drawdown_analysis":      get_drawdown_analysis,
 }

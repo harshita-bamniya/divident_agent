@@ -155,6 +155,22 @@ def report():
 
 
 @app.command()
+def live(
+    days: int = typer.Option(30, "--days", help="Days ahead to look for upcoming dividends"),
+):
+    """Fetch upcoming NSE dividend events and rank them live."""
+    from pipeline.nse_live_fetcher import run_live_fetcher
+    run_live_fetcher(days_ahead=days)
+
+
+@app.command()
+def short_analysis():
+    """Analyse post ex-date price falls — short selling opportunities."""
+    from pipeline.post_exdate_analysis import run_post_exdate_analysis
+    run_post_exdate_analysis()
+
+
+@app.command()
 def rank(
     stocks: str = typer.Option(
         None, "--stocks",
