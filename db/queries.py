@@ -75,12 +75,21 @@ def get_discovered_rules(min_win_rate: float = 0.60,
 # ── Stock-level queries ────────────────────────────────────────────────────────
 
 def get_stock_dividend_history(symbol: str) -> pd.DataFrame:
-    # Return one row per event (best window only) to keep payload small
+    # Return one row per event with yield calculated from ex_date_price
     return fetch("""
-        SELECT de.ex_dividend_date, de.dividend_amount, de.dividend_yield,
-               de.dividend_type, de.yield_bucket,
-               MAX(dw.gross_return_pct) AS best_return_pct,
-               MIN(dw.max_drawdown_pct) AS worst_drawdown_pct
+        SELECT
+            de.ex_dividend_date,
+            de.dividend_amount,
+            CASE
+                WHEN AVG(dw.ex_date_price) > 0
+                THEN ROUND(de.dividend_amount / AVG(dw.ex_date_price) * 100, 4)
+                ELSE NULL
+            END AS dividend_yield_pct,
+            de.dividend_type,
+            de.yield_bucket,
+            MAX(dw.gross_return_pct)  AS best_return_pct,
+            MIN(dw.max_drawdown_pct)  AS worst_drawdown_pct,
+            AVG(dw.ex_date_price)     AS price_on_ex_date
         FROM v_dividend_events de
         LEFT JOIN dividend_windows dw ON de.event_id = dw.event_id
         WHERE de.symbol = ?
@@ -89,6 +98,37 @@ def get_stock_dividend_history(symbol: str) -> pd.DataFrame:
         ORDER BY de.ex_dividend_date DESC
         LIMIT 20
     """, [symbol])
+
+
+def get_stock_window_analysis(symbol: str,
+                               entry_days: list | None = None,
+                               exit_day: int = 1) -> pd.DataFrame:
+    """Per-entry-window breakdown for a stock: win rate, avg return, OHLC stats."""
+    if entry_days is None:
+        entry_days = [-7, -10, -15]
+    placeholders = ", ".join(["?" for _ in entry_days])
+    return fetch(f"""
+        SELECT
+            dw.entry_day,
+            dw.exit_day,
+            COUNT(*)                                                              AS total_events,
+            ROUND(AVG(dw.gross_return_pct), 4)                                   AS avg_return_pct,
+            ROUND(MEDIAN(dw.gross_return_pct), 4)                                AS median_return_pct,
+            ROUND(SUM(CASE WHEN dw.is_profitable  THEN 1 ELSE 0 END)*100.0/COUNT(*), 2) AS win_rate_pct,
+            ROUND(SUM(CASE WHEN dw.exceeds_2pct   THEN 1 ELSE 0 END)*100.0/COUNT(*), 2) AS pct_giving_2pct,
+            ROUND(MAX(dw.gross_return_pct), 4)                                   AS best_return_pct,
+            ROUND(MIN(dw.gross_return_pct), 4)                                   AS worst_return_pct,
+            ROUND(AVG(dw.max_upside_pct), 4)                                     AS avg_high_in_window_pct,
+            ROUND(AVG(dw.max_drawdown_pct), 4)                                   AS avg_low_in_window_pct,
+            ROUND(AVG(dw.pre_ex_return_pct), 4)                                  AS avg_return_upto_exdate_pct,
+            ROUND(AVG(dw.post_ex_return_pct), 4)                                 AS avg_return_after_exdate_pct,
+            ROUND(AVG(dw.entry_price), 2)                                        AS avg_entry_price,
+            ROUND(AVG(dw.ex_date_price), 2)                                      AS avg_exdate_price
+        FROM dividend_windows dw
+        WHERE dw.symbol = ? AND dw.entry_day IN ({placeholders}) AND dw.exit_day = ?
+        GROUP BY dw.entry_day, dw.exit_day
+        ORDER BY dw.entry_day DESC
+    """, [symbol] + entry_days + [exit_day])
 
 
 def get_stock_best_strategy(symbol: str) -> pd.DataFrame:

@@ -9,7 +9,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).parent
 
 # ── Source data (read-only ETL output) ────────────────────────────────────────
-SOURCE_DIR = BASE_DIR / "Dataset Divident (2) (2)" / "Dataset Divident"
+SOURCE_DIR = BASE_DIR / "Dataset Divident"
 SOURCE_SQLITE = SOURCE_DIR / "database" / "dividend_analysis.db"
 DATA_DIR = SOURCE_DIR / "data"
 PRICES_DIR = DATA_DIR / "daily_prices"
@@ -47,7 +47,7 @@ YIELD_BUCKETS = {
 
 # ── Groq API ──────────────────────────────────────────────────────────────────
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = "llama-3.3-70b-versatile"   # best Groq model for tool-use
+GROQ_MODEL = "llama-3.3-70b-versatile"
 
 # ── Misc ──────────────────────────────────────────────────────────────────────
 PIPELINE_BATCH_SIZE = 500     # symbols per batch for event enrichment

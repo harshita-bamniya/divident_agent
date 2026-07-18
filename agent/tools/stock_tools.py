@@ -17,7 +17,28 @@ def get_stock_dividend_history(symbol: str) -> str:
     df = queries.get_stock_dividend_history(symbol)
     if df.empty:
         return json.dumps({"error": f"No data found for symbol '{symbol}'. Check symbol spelling."})
-    return df.to_json(orient="records", indent=2)
+    return df.to_json(orient="records", indent=2, date_format="iso")
+
+
+def get_stock_window_analysis(symbol: str,
+                               entry_days: str = "-7,-10,-15",
+                               exit_day: int = 1) -> str:
+    """
+    Get price movement breakdown for a stock across different entry windows before ex-date.
+    Shows win rate, avg return, high/low in window, and pre/post ex-date returns for each window.
+    symbol: NSE ticker (e.g. TCS)
+    entry_days: comma-separated entry days before ex-date, e.g. '-7,-10,-15'
+    exit_day: days after ex-date to sell (default 1)
+    """
+    symbol = symbol.upper().strip()
+    try:
+        days = [int(d.strip()) for d in entry_days.split(",")]
+    except Exception:
+        days = [-7, -10, -15]
+    df = queries.get_stock_window_analysis(symbol, entry_days=days, exit_day=exit_day)
+    if df.empty:
+        return json.dumps({"error": f"No window data for '{symbol}'. Check symbol or run pipeline."})
+    return df.to_json(orient="records", indent=2, date_format="iso")
 
 
 def get_stock_best_strategy(symbol: str) -> str:

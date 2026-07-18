@@ -26,6 +26,7 @@ from agent.tools.strategy_tools import (
 )
 from agent.tools.stock_tools import (
     get_stock_dividend_history,
+    get_stock_window_analysis,
     get_stock_best_strategy,
     get_sector_analysis,
     rank_stocks,
@@ -122,6 +123,22 @@ TOOLS = [
                 "type": "object",
                 "properties": {
                     "symbol": {"type": "string", "description": "NSE ticker symbol, e.g. TCS, INFY, RELIANCE"},
+                },
+                "required": ["symbol"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_stock_window_analysis",
+            "description": "Get price movement breakdown for a stock for specific entry windows (e.g. 7, 10, 15 days) before ex-dividend date. Use this when asked about price movement N days before ex-date, or to compare performance across different entry timings for a stock.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "symbol":      {"type": "string", "description": "NSE ticker symbol, e.g. TCS, INFY"},
+                    "entry_days":  {"type": "string", "description": "Comma-separated entry days before ex-date, e.g. '-7,-10,-15'. Default: '-7,-10,-15'"},
+                    "exit_day":    {"type": "integer", "description": "Days after ex-date to sell. Default: 1"},
                 },
                 "required": ["symbol"],
             },
@@ -257,6 +274,7 @@ TOOL_MAP = {
     "get_all_strategies_ranked":  get_all_strategies_ranked,
     "get_discovered_rules":       get_discovered_rules,
     "get_stock_dividend_history": get_stock_dividend_history,
+    "get_stock_window_analysis":  get_stock_window_analysis,
     "get_stock_best_strategy":    get_stock_best_strategy,
     "get_sector_analysis":        get_sector_analysis,
     "rank_stocks":                rank_stocks,
@@ -338,19 +356,53 @@ def run_agent(question: str | None = None) -> None:
         if len(messages) > 13:
             del messages[1:len(messages) - 12]
 
+    def _parse_xml_tool_call(error_body: dict) -> tuple[str, dict] | None:
+        """Groq sometimes returns tool calls in <function=name({...})> XML format.
+        Parse and execute them manually when the API rejects them."""
+        import re
+        text = error_body.get("error", {}).get("failed_generation", "")
+        m = re.search(r"<function=(\w+)[^{]*(\{.*?\})</function>", text, re.DOTALL)
+        if m:
+            name, args_str = m.group(1), m.group(2)
+            try:
+                return name, json.loads(args_str)
+            except Exception:
+                pass
+        return None
+
     def process_question(user_input: str) -> None:
         trim_messages()
         messages.append({"role": "user", "content": user_input})
 
         while True:
-            response = client.chat.completions.create(
-                model=config.GROQ_MODEL,
-                messages=messages,
-                tools=TOOLS,
-                tool_choice="auto",
-                max_tokens=4096,
-                parallel_tool_calls=False,   # Llama models struggle with parallel calls
-            )
+            try:
+                response = client.chat.completions.create(
+                    model=config.GROQ_MODEL,
+                    messages=messages,
+                    tools=TOOLS,
+                    tool_choice="auto",
+                    max_tokens=4096,
+                    parallel_tool_calls=False,
+                )
+            except Exception as api_err:
+                # Handle XML-format tool call that Groq rejected
+                err_body = getattr(api_err, "body", {}) or {}
+                parsed = _parse_xml_tool_call(err_body)
+                if parsed:
+                    name, args = parsed
+                    console.print(f"  [dim]-> Calling: {name}({str(args)[:80]})[/dim]")
+                    result = call_tool(name, args)
+                    # Inject as a fake assistant+tool exchange so the loop continues
+                    fake_id = "xml_fallback_0"
+                    messages.append({"role": "assistant", "content": "", "tool_calls": [
+                        {"id": fake_id, "type": "function",
+                         "function": {"name": name, "arguments": json.dumps(args)}}
+                    ]})
+                    messages.append({"role": "tool", "tool_call_id": fake_id, "content": result})
+                    continue  # re-enter loop so model can now respond in text
+                # Unrecoverable error
+                console.print(f"[red]API error: {api_err}[/red]")
+                break
 
             msg = response.choices[0].message
             finish_reason = response.choices[0].finish_reason

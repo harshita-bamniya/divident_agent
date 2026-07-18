@@ -75,7 +75,7 @@ def run_backtester() -> None:
         WHERE total_trades >= 5
     """)
 
-    # Also create a cross-sector rollup (sector = 'ALL')
+    # Cross-sector rollup (sector = 'ALL', per yield bucket)
     con.execute("""
         INSERT INTO strategy_summary
         WITH base AS (
@@ -107,6 +107,71 @@ def run_backtester() -> None:
                  ELSE NULL END AS sharpe_ratio
         FROM base
         GROUP BY entry_day, exit_day, yield_bucket
+        HAVING COUNT(*) >= 10
+    """)
+
+    # Cross-yield-bucket rollup (yield_bucket = 'ALL', per sector)
+    con.execute("""
+        INSERT INTO strategy_summary
+        WITH base AS (
+            SELECT entry_day, exit_day,
+                   COALESCE(sector, 'Unknown') AS sector,
+                   gross_return_pct, max_drawdown_pct,
+                   is_profitable, exceeds_2pct, exceeds_5pct
+            FROM dividend_windows
+        )
+        SELECT
+            entry_day, exit_day,
+            'ALL' AS yield_bucket,
+            sector,
+            COUNT(*) AS total_trades,
+            SUM(CASE WHEN is_profitable THEN 1 ELSE 0 END) AS win_count,
+            SUM(CASE WHEN is_profitable THEN 1 ELSE 0 END)*1.0/COUNT(*) AS win_rate,
+            AVG(gross_return_pct) AS avg_return,
+            MEDIAN(gross_return_pct) AS median_return,
+            STDDEV(gross_return_pct) AS std_return,
+            AVG(max_drawdown_pct) AS avg_max_drawdown,
+            SUM(CASE WHEN exceeds_2pct THEN 1 ELSE 0 END)*1.0/COUNT(*) AS pct_exceeds_2pct,
+            SUM(CASE WHEN exceeds_5pct THEN 1 ELSE 0 END)*1.0/COUNT(*) AS pct_exceeds_5pct,
+            MAX(gross_return_pct) AS best_return,
+            MIN(gross_return_pct) AS worst_return,
+            PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY gross_return_pct) AS var_5pct,
+            PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY gross_return_pct) AS q25_return,
+            PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY gross_return_pct) AS q75_return,
+            CASE WHEN STDDEV(gross_return_pct) > 0
+                 THEN AVG(gross_return_pct) / STDDEV(gross_return_pct)
+                 ELSE NULL END AS sharpe_ratio
+        FROM base
+        GROUP BY entry_day, exit_day, sector
+        HAVING COUNT(*) >= 10
+    """)
+
+    # Grand total rollup (yield_bucket = 'ALL', sector = 'ALL')
+    con.execute("""
+        INSERT INTO strategy_summary
+        SELECT
+            entry_day, exit_day,
+            'ALL' AS yield_bucket,
+            'ALL' AS sector,
+            COUNT(*) AS total_trades,
+            SUM(CASE WHEN is_profitable THEN 1 ELSE 0 END) AS win_count,
+            SUM(CASE WHEN is_profitable THEN 1 ELSE 0 END)*1.0/COUNT(*) AS win_rate,
+            AVG(gross_return_pct) AS avg_return,
+            MEDIAN(gross_return_pct) AS median_return,
+            STDDEV(gross_return_pct) AS std_return,
+            AVG(max_drawdown_pct) AS avg_max_drawdown,
+            SUM(CASE WHEN exceeds_2pct THEN 1 ELSE 0 END)*1.0/COUNT(*) AS pct_exceeds_2pct,
+            SUM(CASE WHEN exceeds_5pct THEN 1 ELSE 0 END)*1.0/COUNT(*) AS pct_exceeds_5pct,
+            MAX(gross_return_pct) AS best_return,
+            MIN(gross_return_pct) AS worst_return,
+            PERCENTILE_CONT(0.05) WITHIN GROUP (ORDER BY gross_return_pct) AS var_5pct,
+            PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY gross_return_pct) AS q25_return,
+            PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY gross_return_pct) AS q75_return,
+            CASE WHEN STDDEV(gross_return_pct) > 0
+                 THEN AVG(gross_return_pct) / STDDEV(gross_return_pct)
+                 ELSE NULL END AS sharpe_ratio
+        FROM dividend_windows
+        GROUP BY entry_day, exit_day
         HAVING COUNT(*) >= 10
     """)
 
